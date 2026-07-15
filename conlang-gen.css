@@ -1,0 +1,173 @@
+/* foundation */
+* {
+    padding: 0;
+    margin: 0;
+    font-family: Helvetica, Arial, sans-serif;
+    overflow-wrap: break-word;
+    color: white;
+}
+body {
+    /* background: white; */
+    background: black;
+    /* margin: auto; */
+}
+.section-box {
+    /* background: paleturquoise; */
+    background: #1e3333;
+    padding: 20px;
+    margin: 20px;
+    margin-top: 0px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 750px;
+    justify-self: center;
+}
+/* heading stuff */
+h1 {
+    text-align: center;
+    padding: 20px;
+}
+#head-desc {
+    text-align: center;
+    padding-inline: 20px;
+}
+
+/* basic font stuff */
+h2 {
+    text-align: center;
+    padding: 15px;
+    padding-bottom: 5px;
+}
+h3 {
+    padding-top: 15px;
+    padding-bottom: 5px;
+}
+h4 {
+    padding-top: 15px;
+}
+p {
+    padding: 5px 0;
+}
+.desc {
+    font-size: .8em;
+}
+.optional {
+    font-size: .7em;
+    color: lightgray;
+    padding-left: 20px;
+}
+
+/* display stuff */
+.box {
+    padding-left: 20px;
+}
+.hide {
+    display: none;
+}
+
+/* inputs */
+input, textarea, select {
+    box-sizing: border-box;
+    padding: 3px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 0;
+    text-align: left;
+    font-family: monospace, 'Courier New', Courier;
+    /* font-weight: 600; */
+    /* text-decoration: underline; */
+    /* width: 50px; */
+    background: black;
+}
+input:hover, textarea:hover, select:hover {
+    border: 2px solid darkcyan;
+    padding: 1px;
+}
+input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+}
+#output-buttons {
+    display: flex;
+    justify-content: center;
+}
+main button {
+    display: block;
+    justify-self: center;
+    margin: 5px;
+    padding: 3px;
+    border: 2px solid white;
+    border-radius: 10px;
+    background: darkslategrey;
+    font-size: 1em;
+    text-align: center;
+}
+main button:hover{
+    background: #1e3333;
+    /* border: 2px solid white; */
+    border: 2px solid darkcyan;
+    color: white;
+}
+textarea {
+    resize: none;
+    height: 50px;
+}
+#full-file-text {
+    height: 100px;
+}
+.long {
+    width: 95%;
+    text-align: left;
+}
+.short {
+    width: 50px;
+}
+
+/* light-dark button */
+#light-dark {
+    display: block;
+    background: none;
+    margin: 10px;
+    margin-inline: auto;
+    height: 50px;
+    width: 50px;
+    border: 0px;
+}
+header .circle {
+    margin: 0px;
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    position: absolute;
+}
+#white {
+    background: lightgray;
+    overflow: hidden;
+    top:10px;
+}
+#black {
+    background: black;
+    left: 10px;
+    width: 85%;
+    height: 85%;
+
+}
+
+/* output */
+.output{
+    padding: 10px;
+    /* background: white; */
+    background: black;
+    width: 90%;
+    max-width: 750px;
+}
+.output p {
+    font-family: monospace, 'Courier New', Courier;
+}
+
+footer {
+    text-align: center;
+    margin-top: 20px;
+    padding: 20px;
+    background: darkslategrey;
+}

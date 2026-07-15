@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="author" content="Kaleiss Brugger">
+	<meta name="description" content="Random word generator from phonetic rules and sound input">
+	<title>Conlang Random Word Generator</title>
+	<link rel="stylesheet" href="conlang-gen.css">
+	<script src="conlang-gen.js" defer></script>
+</head>
+
+<!-- to make:
+ light/dark mode
+ -->
+
+<body>
+	<header>
+		<button type="button" id="light-dark">
+			<div id="white" class="circle">
+				<div id="black" class="circle"></div>
+			</div>
+		</button>
+
+		<h1>Conlang Word Generator</h1>
+		<p id="head-desc">Using given syllable rules and lengths and phonetics,
+			this can generate words tailored to your language.
+			You can input a string from this program,
+			choose a default, or create something new</p>
+	</header>
+	<main>
+		<h2>Settings</h2>
+		<section id="settings" class="section-box">
+
+			<!-- input full file/check, then input -->
+			<label for="full-file-check">Input information or use defaults instead?</label>
+			<input id="full-file-check" type="checkbox" name="full-file" value="y">
+			<section id="full-file-container" class="hide box">
+				<label for="full-file-text">Input Info (Copy and Paste)</label>
+				<!-- <input id="full-file-text" type="text" class="sound-box long"> -->
+				<textarea id="full-file-text" name="full-file-text" placeholder="Type here..."
+					class="sound-box long"></textarea>
+				<p class="desc">If there is a default chosen, the program will not read from the inputed information
+					above.</p>
+				<label for="defaults">Choose Default</label>
+				<select id="defaults" name="defaults">
+					<option value="none">Choose One</option>
+					<option value="mer">Merlang</option>
+					<option value="zih">Zihdehrroh</option>
+					<option value="jap">Japanese Phons</option>
+					<option value="base">Basic (ta')</option>
+					<option value="sim">Simple</option>
+				</select>
+			</section>
+
+			<section id="all-rules" class="box">
+
+				<!-- len rules -->
+				<h3>Word Length Rules</h3>
+				<section id="word-rules" class="box">
+					<p class="desc">This is how long each word will be, minimum and maximum.
+						If numbers are outside the parameters, then they will pushed to be equal to the parameters.</p>
+					<!-- length of the word in syllables -->
+					<p id="prompt">How many syllables per word? (1-50)</p>
+					<label for="word-syl-min">Min</label>
+					<input id="word-syl-min" type="number" step="1" value="1" min="1" max="50" class="short">
+					<label for="word-syl-max">Max</label>
+					<input id="word-syl-max" type="number" step="1" value="4" min="1" max="50" class="short">
+
+					<!-- length of the word in characters -->
+					<p id="prompt">How many letters per word? (1-200)</p>
+					<label for="word-letter-min">Min</label>
+					<input id="word-letter-min" type="number" step="1" value="2" min="1" max="200" class="short">
+					<label for="word-letter-max">Max</label>
+					<input id="word-letter-max" type="number" step="1" value="25" min="1" max="200" class="short">
+				</section>
+
+				<!-- syl rules -->
+				<h3>Syllable Rules</h3>
+				<section id="syl-rules" class="box">
+					<p class="desc">This follows the CVC syllable format where C is a consonant, and V is a vowel.
+						If numbers are outside the parameters, then they will pushed to be equal to the parameters.
+						Min and Max can be the same number, and that number can be 0 if it is optional.</p>
+					<!-- - ic -->
+					<p id="prompt">How many <b>Initial Consonants</b> per syllable? (0-10)
+						<span class="optional">(Optional)</span>
+					</p>
+					<label for="ic-syl-min">Min</label>
+					<input id="ic-syl-min" type="number" step="1" value="0" min="0" max="10" class="short">
+					<label for="ic-syl-max">Max</label>
+					<input id="ic-syl-max" type="number" step="1" value="1" min="0" max="10" class="short">
+					<!-- - v -->
+					<p id="prompt">How many <b>Vowels</b> per syllable? (0-10)</p>
+					<label for="v-syl-min">Min</label>
+					<input id="v-syl-min" type="number" step="1" value="1" min="1" max="10" class="short">
+					<label for="v-syl-max">Max</label>
+					<input id="v-syl-max" type="number" step="1" value="1" min="1" max="10" class="short">
+
+					<!-- - fc -->
+					<p id="prompt">How many <b>Final Consonants</b> per syllable? (0-10)
+						<span class="optional">(Optional)</span>
+					</p>
+					<label for="fc-syl-min">Min</label>
+					<input id="fc-syl-min" type="number" step="1" value="0" min="0" max="10" class="short">
+					<label for="fc-syl-max">Max</label>
+					<input id="fc-syl-max" type="number" step="1" value="1" min="0" max="10" class="short">
+
+					<!-- - t -->
+					<p id="prompt">How many <b>Tones</b> per syllable? (0-10)
+						<span class="optional">(Optional)</span>
+					</p>
+					<label for="t-syl-min">Min</label>
+					<input id="t-syl-min" type="number" step="1" value="0" min="0" max="10" class="short">
+					<label for="t-syl-max">Max</label>
+					<input id="t-syl-max" type="number" step="1" value="1" min="0" max="10" class="short">
+
+					<!-- - break -->
+					<p id="prompt">What <b>Syllable Break</b> between syllables? <span class="optional">(Optional)</span></p>
+					<label for="syl-break">Break: </label>
+					<input id="syl-break" type="text" name="syl-break" placeholder="" class="sound-box short">
+				</section>
+
+				<!-- sound dict -->
+				<h3>Sounds</h3>
+				<section id="sounds" class="box">
+					<p class="desc">Separate sounds with a space, optional boxes <b>do not</b> have to be filled.</p>
+					<!-- sound list -->
+					<!-- c -->
+					<label for="c-sounds">
+						<h4>Consonants</h4>
+					</label>
+					<p class="desc">Consonants that can go in front of or behind a vowel
+						<span class="optional">(Optional)</span>
+					</p>
+					<input id="c-sounds" type="text" class="sound-box long">
+
+					<!-- ic -->
+					<label for="ic-sounds">
+						<h4>Initial Consonants</h4>
+					</label>
+					<p class="desc">Consonants that can go only in front of a vowel
+						<span class="optional">(Optional)</span>
+					</p>
+					<input id="ic-sounds" type="text" class="sound-box long">
+					<!-- v -->
+					<label for="v-sounds">
+						<h4>Vowels</h4>
+					</label>
+					<p class="desc">Vowels are the core of each syllable</p>
+					<input id="v-sounds" type="text" class="sound-box long">
+					<!-- fc -->
+					<label for="fc-sounds">
+						<h4>Final Consonants</h4>
+					</label>
+					<p class="desc">Consonants that can go only behind a vowel
+						<span class="optional">(Optional)</span>
+					</p>
+					<input id="fc-sounds" type="text" class="sound-box long">
+					<!-- t -->
+					<label for="t-sounds">
+						<h4>Tones</h4>
+					</label>
+					<p class="desc">Vowels are the core of each syllable
+						<span class="optional">(Optional)</span>
+					</p>
+					<input id="t-sounds" type="text" class="sound-box long">
+
+					<!-- exclusion list -->
+					<label for="ex-sounds">
+						<h4>Excluded sounds</h4>
+					</label>
+					<p class="desc">These are phonetic exceptions,
+						sound groupings that don't work,
+						but would otherwise be allowed
+						according to the other rules.
+						<span class="optional">(Optional)</span>
+					</p>
+					<input id="ex-sounds" type="text" class="sound-box long">
+
+				</section>
+			</section>
+
+		</section>
+
+		<h2>Output</h2>
+		<section id="output" class="section-box">
+			<!-- <p>scroll box for numbers?</p> -->
+			<label for="word-num">How many words to generate?</label>
+			<input id="word-num" type="number" step="1" value="1" min="0" max="100">
+			<div id="output-buttons">
+				<button id="generate-button" type="button">+*.Generate.*+</button>
+				<button id="clear-button" type="button">--Clear--</button>
+			</div>
+			<!-- output actual words -->
+			<h3>Output Words</h3>
+			<section id="word-list" class="output box"></section>
+
+			<!-- output the file information for future use -->
+			<h3>Output Info</h3>
+			<div class="desc box">
+				<p>Copy and paste the following section to use your rules and sounds again</p>
+				<p>Section 1: full file</p>
+				<p>Section 2: phonetic file</p>
+				<p>Section 3: anything that went wrong, and you might want to check that out actually</p>
+			</div>
+			<section id="file-list" class="output box"></section>
+		</section>
+
+	</main>
+	<footer>
+		<p>&copy;Nak & Kaleiss</p>
+	</footer>
+</body>
